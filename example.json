@@ -1,0 +1,8 @@
+{
+  "name": "node-sqlite-production",
+  "title": "Is node:sqlite ready for production on Node 26?",
+  "article": "https://fullstack.school/node-sqlite/",
+  "measured": { "on": "", "items": [] },
+  "tryInXano": false,
+  "proves": "One Express orders API on node:sqlite and better-sqlite3: write speed at each synchronous setting, and what two processes writing at once get back."
+}

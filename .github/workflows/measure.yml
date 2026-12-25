@@ -1,0 +1,28 @@
+# The numbers the article quotes: both drivers at each synchronous setting, and two processes writing at once,
+# one after another on the same GitHub-hosted runner.
+name: measure
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'scripts/**', 'package-lock.json', '.github/workflows/measure.yml']
+  workflow_dispatch:
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: lscpu | grep 'Model name'; findmnt -no FSTYPE,SOURCE -T /tmp; node -v
+      - name: Two processes, one file
+        run: npm run -s busy | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commits and requests per second
+        run: npm run -s bench | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results/
