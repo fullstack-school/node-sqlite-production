@@ -5,7 +5,7 @@ import { openDatabase } from '../src/db.ts';
 import { withTempFile } from '../src/files.ts';
 
 // #region open-test
-test('openDatabase sets the three things node:sqlite leaves to you', () =>
+test('openDatabase sets the timeout, WAL mode and synchronous', () =>
   withTempFile((path) => {
     const db = openDatabase(path);
     db.exec('CREATE TABLE t (a)');
