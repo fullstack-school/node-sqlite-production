@@ -22,7 +22,8 @@ The article is [Is node:sqlite ready for production on Node 26?](https://fullsta
 
 - Opened in WAL mode with no other settings, `better-sqlite3` takes far more orders per second than `node:sqlite`.
   It is compiled with `SQLITE_DEFAULT_WAL_SYNCHRONOUS=1` (`NORMAL`); Node's SQLite uses `FULL`, which syncs to disk
-  on every commit. Give both the same setting and the gap closes. The `measure` workflow's summary has the numbers.
+  on every commit. On one GitHub runner that was 18,697 orders
+  a second against 8,003, and 7,667 against 8,099 with both on `FULL`.
 - `node:sqlite` waits 0 ms for a lock unless you pass `timeout`. `better-sqlite3` waits 5,000 ms.
 - A timeout alone doesn't save a transaction that reads before it writes. Under a plain `BEGIN` another process can
   commit in between, and SQLite refuses the write at once. `BEGIN IMMEDIATE` fixes it on both drivers.
@@ -96,6 +97,7 @@ In TypeScript you also need `src/node-sqlite.d.ts` until `@types/node` knows the
 | `src/orders.ts`, `src/app.ts` | The schema, the queries and the Express API, the same on both drivers |
 | `src/busy.ts`, `scripts/writer.ts` | Two forked processes placing orders in one file |
 | `scripts/bench.ts` | Requests per second through Express, median of 5 rounds |
+| `results/` | The two GitHub runs the article quotes, with every round |
 | `agents/` | Six Claude Code builds as written, with the prompts in `agents/PROMPT.md` |
 
 ## What the tests prove

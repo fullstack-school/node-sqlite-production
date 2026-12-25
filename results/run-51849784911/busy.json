@@ -1,0 +1,78 @@
+{
+  "orders": 1000,
+  "results": [
+    {
+      "driver": "node:sqlite",
+      "begin": "BEGIN",
+      "timeoutLabel": "0 default",
+      "placed": 570,
+      "failed": 1430,
+      "codes": {
+        "SQLITE_BUSY": 1428,
+        "SQLITE_BUSY_SNAPSHOT": 2
+      },
+      "p99": 0.7,
+      "ordersInDb": 570
+    },
+    {
+      "driver": "node:sqlite",
+      "begin": "BEGIN IMMEDIATE",
+      "timeoutLabel": "0 default",
+      "placed": 559,
+      "failed": 1441,
+      "codes": {
+        "SQLITE_BUSY": 1441
+      },
+      "p99": 2.5,
+      "ordersInDb": 559
+    },
+    {
+      "driver": "node:sqlite",
+      "timeout": 5000,
+      "begin": "BEGIN",
+      "timeoutLabel": "5000",
+      "placed": 852,
+      "failed": 1148,
+      "codes": {
+        "SQLITE_BUSY": 1145,
+        "SQLITE_BUSY_SNAPSHOT": 3
+      },
+      "p99": 1.2,
+      "ordersInDb": 852
+    },
+    {
+      "driver": "node:sqlite",
+      "timeout": 5000,
+      "begin": "BEGIN IMMEDIATE",
+      "timeoutLabel": "5000",
+      "placed": 2000,
+      "failed": 0,
+      "codes": {},
+      "p99": 0.9,
+      "ordersInDb": 2000
+    },
+    {
+      "driver": "better-sqlite3",
+      "begin": "BEGIN",
+      "timeoutLabel": "5000 default",
+      "placed": 750,
+      "failed": 1250,
+      "codes": {
+        "SQLITE_BUSY": 1249,
+        "SQLITE_BUSY_SNAPSHOT": 1
+      },
+      "p99": 1.2,
+      "ordersInDb": 750
+    },
+    {
+      "driver": "better-sqlite3",
+      "begin": "BEGIN IMMEDIATE",
+      "timeoutLabel": "5000 default",
+      "placed": 2000,
+      "failed": 0,
+      "codes": {},
+      "p99": 8.3,
+      "ordersInDb": 2000
+    }
+  ]
+}

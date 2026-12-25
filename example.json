@@ -2,7 +2,23 @@
   "name": "node-sqlite-production",
   "title": "Is node:sqlite ready for production on Node 26?",
   "article": "https://fullstack.school/node-sqlite/",
-  "measured": { "on": "", "items": [] },
+  "measured": {
+    "on": "25 Dec 2026 · two GitHub ubuntu-24.04 runners, 4 vCPU: Intel Xeon 6975P-C (speeds) and AMD EPYC 9V74 (two writers) · Node 26.15.1, better-sqlite3 13.2.0, both on SQLite 3.54.1",
+    "items": [
+      {
+        "value": "2.3x",
+        "label": "better-sqlite3's orders per second over node:sqlite's as each opens in WAL mode: 18,697 against 8,003. With both on synchronous = FULL: 7,667 and 8,099"
+      },
+      {
+        "value": "1,148 of 2,000",
+        "label": "orders refused when two processes write at once on node:sqlite with a 5-second timeout and a plain BEGIN; 0 with BEGIN IMMEDIATE"
+      },
+      {
+        "value": "6 of 6",
+        "label": "Claude Code builds on Node 26 that import DatabaseSync, the name 26.11 deprecated"
+      }
+    ]
+  },
   "tryInXano": false,
   "proves": "One Express orders API on node:sqlite and better-sqlite3: write speed at each synchronous setting, and what two processes writing at once get back."
 }

@@ -1,0 +1,125 @@
+{
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "vcpus": 4,
+    "node": "v26.15.1",
+    "image": "20261129.29.1",
+    "rounds": 3,
+    "seconds": 3,
+    "connections": 50
+  },
+  "raw": [
+    {
+      "driver": "node:sqlite",
+      "sync": "as opened",
+      "post": [
+        7771,
+        8003,
+        8063
+      ],
+      "postP99": [
+        13,
+        12,
+        12
+      ],
+      "get": [
+        39675,
+        40912,
+        37917
+      ],
+      "getP99": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "driver": "better-sqlite3",
+      "sync": "as opened",
+      "post": [
+        18900,
+        18681,
+        18697
+      ],
+      "postP99": [
+        5,
+        5,
+        5
+      ],
+      "get": [
+        25880,
+        26920,
+        25720
+      ],
+      "getP99": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "driver": "node:sqlite",
+      "sync": "FULL",
+      "post": [
+        7983,
+        8145,
+        8099
+      ],
+      "postP99": [
+        12,
+        12,
+        12
+      ],
+      "get": [],
+      "getP99": []
+    },
+    {
+      "driver": "better-sqlite3",
+      "sync": "FULL",
+      "post": [
+        7667,
+        7368,
+        8002
+      ],
+      "postP99": [
+        12,
+        13,
+        12
+      ],
+      "get": [],
+      "getP99": []
+    },
+    {
+      "driver": "node:sqlite",
+      "sync": "NORMAL",
+      "post": [
+        21379,
+        18008,
+        20115
+      ],
+      "postP99": [
+        5,
+        9,
+        5
+      ],
+      "get": [],
+      "getP99": []
+    },
+    {
+      "driver": "better-sqlite3",
+      "sync": "NORMAL",
+      "post": [
+        18899,
+        5584,
+        18193
+      ],
+      "postP99": [
+        7,
+        152,
+        6
+      ],
+      "get": [],
+      "getP99": []
+    }
+  ]
+}
