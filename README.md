@@ -97,7 +97,7 @@ In TypeScript you also need `src/node-sqlite.d.ts` until `@types/node` knows the
 | `src/orders.ts`, `src/app.ts` | The schema, the queries and the Express API, the same on both drivers |
 | `src/busy.ts`, `scripts/writer.ts` | Two forked processes placing orders in one file |
 | `scripts/bench.ts` | Requests per second through Express, median of 5 rounds |
-| `results/` | The two GitHub runs the article quotes, with every round |
+| `results/` | Three GitHub runs with every round: Node 26.13.1, then two on 26.15.1, the ones the article's tables quote |
 | `agents/` | Six Claude Code builds as written, with the prompts in `agents/PROMPT.md` |
 
 ## What the tests prove

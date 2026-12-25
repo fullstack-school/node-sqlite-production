@@ -1,0 +1,155 @@
+{
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "vcpus": 4,
+    "node": "v26.13.1",
+    "image": "20261129.29.1",
+    "rounds": 3,
+    "seconds": 3,
+    "connections": 50
+  },
+  "raw": [
+    {
+      "driver": "node:sqlite",
+      "sync": "as opened",
+      "commits": [
+        16915,
+        16551,
+        16513
+      ],
+      "post": [
+        7119,
+        7495,
+        7448
+      ],
+      "postP99": [
+        15,
+        13,
+        13
+      ],
+      "get": [
+        28045,
+        27725,
+        26147
+      ],
+      "getP99": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "driver": "better-sqlite3",
+      "sync": "as opened",
+      "commits": [
+        46171,
+        39015,
+        37060
+      ],
+      "post": [
+        17705,
+        17791,
+        17779
+      ],
+      "postP99": [
+        8,
+        7,
+        8
+      ],
+      "get": [
+        25752,
+        27048,
+        25869
+      ],
+      "getP99": [
+        3,
+        3,
+        4
+      ]
+    },
+    {
+      "driver": "node:sqlite",
+      "sync": "FULL",
+      "commits": [
+        17392,
+        16032,
+        17892
+      ],
+      "post": [
+        7451,
+        7640,
+        7954
+      ],
+      "postP99": [
+        13,
+        13,
+        12
+      ],
+      "get": [],
+      "getP99": []
+    },
+    {
+      "driver": "better-sqlite3",
+      "sync": "FULL",
+      "commits": [
+        14990,
+        12217,
+        17158
+      ],
+      "post": [
+        7114,
+        7549,
+        7649
+      ],
+      "postP99": [
+        14,
+        12,
+        13
+      ],
+      "get": [],
+      "getP99": []
+    },
+    {
+      "driver": "node:sqlite",
+      "sync": "NORMAL",
+      "commits": [
+        35082,
+        17572,
+        38812
+      ],
+      "post": [
+        13395,
+        17709,
+        17683
+      ],
+      "postP99": [
+        16,
+        8,
+        8
+      ],
+      "get": [],
+      "getP99": []
+    },
+    {
+      "driver": "better-sqlite3",
+      "sync": "NORMAL",
+      "commits": [
+        14474,
+        17459,
+        17560
+      ],
+      "post": [
+        17729,
+        17639,
+        17747
+      ],
+      "postP99": [
+        8,
+        8,
+        8
+      ],
+      "get": [],
+      "getP99": []
+    }
+  ]
+}
