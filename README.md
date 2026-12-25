@@ -20,7 +20,7 @@ better-sqlite3 timeout 5000 (default) BEGIN IMMEDIATE    0 failed
 
 The article is [Is node:sqlite ready for production on Node 26?](https://fullstack.school/node-sqlite/).
 
-- Opened in WAL mode with no other settings, `better-sqlite3` places far more orders per second than `node:sqlite`.
+- Opened in WAL mode with no other settings, `better-sqlite3` takes far more orders per second than `node:sqlite`.
   It is compiled with `SQLITE_DEFAULT_WAL_SYNCHRONOUS=1` (`NORMAL`); Node's SQLite uses `FULL`, which syncs to disk
   on every commit. Give both the same setting and the gap closes. The `measure` workflow's summary has the numbers.
 - `node:sqlite` waits 0 ms for a lock unless you pass `timeout`. `better-sqlite3` waits 5,000 ms.
@@ -36,7 +36,7 @@ git clone https://github.com/fullstack-school/node-sqlite-production.git && cd n
 npm install
 npm test           # every finding above as a test
 npm run busy       # two processes, six ways
-npm run bench      # both drivers at each synchronous setting, about 2 minutes
+npm run bench      # both drivers at each synchronous setting, about 75 seconds
 ```
 
 `better-sqlite3` ships its binaries inside the npm package, so it needs no compiler and no install script here.
@@ -95,7 +95,7 @@ In TypeScript you also need `src/node-sqlite.d.ts` until `@types/node` knows the
 | `src/drivers.ts` | Opens either driver behind one small interface, leaving its defaults alone unless told |
 | `src/orders.ts`, `src/app.ts` | The schema, the queries and the Express API, the same on both drivers |
 | `src/busy.ts`, `scripts/writer.ts` | Two forked processes placing orders in one file |
-| `scripts/bench.ts` | Orders per second in a loop and through HTTP, median of 3 rounds |
+| `scripts/bench.ts` | Requests per second through Express, median of 3 rounds |
 | `agents/` | Six Claude Code builds as written, with the prompts in `agents/PROMPT.md` |
 
 ## What the tests prove
@@ -111,9 +111,10 @@ In TypeScript you also need `src/node-sqlite.d.ts` until `@types/node` knows the
 
 ## Limits
 
-- Commit speed on `FULL` is mostly the disk's sync time. Your disk will give other numbers; run the bench on it.
+- Write speed on `FULL` depends on how fast your disk syncs. Your disk will give other numbers; run the bench on it.
 - The load generator and the server share one machine, and the orders are small.
 - One host only: SQLite's WAL mode doesn't work over a network filesystem.
 - Node 26.15 and better-sqlite3 13.2. Both move quickly, so rerun the tests on newer versions.
+- The two writers never pause or retry, so the failure counts are far above what a real app would see.
 
 MIT licence. Questions and corrections: [open an issue](https://github.com/fullstack-school/node-sqlite-production/issues).

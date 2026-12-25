@@ -1,32 +1,17 @@
-// Commits per second straight on the driver, then requests per second through Express, for each driver
-// with synchronous as it opens, on FULL and on NORMAL. Rounds alternate the order. About 2 minutes.
+// Requests per second through Express for each driver, with synchronous as it opens, on FULL and on NORMAL.
+// One server process, 50 connections, median of 3 rounds in alternating order. About 75 seconds.
 
 import { fork } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { cpus } from 'node:os';
 import autocannon from 'autocannon';
-import { DRIVERS, type Driver, open, SYNCS, type Sync } from '../src/drivers.ts';
+import { DRIVERS, type Driver, SYNCS, type Sync } from '../src/drivers.ts';
 import { withTempFile } from '../src/files.ts';
-import { createSchema, createStore } from '../src/orders.ts';
 
 const rounds = Number(process.env.BENCH_ROUNDS ?? 3);
 const seconds = Number(process.env.BENCH_SECONDS ?? 3);
 const connections = 50;
-
-const commits = (driver: Driver, sync: Sync) =>
-  withTempFile((path) => {
-    const db = open(driver, path, sync);
-    createSchema(db);
-    const store = createStore(db);
-    let n = 0;
-    const start = performance.now();
-    while (performance.now() - start < 1000)
-      store.createOrder('a@example.com', [{ productId: 1 + (n++ % 100), quantity: 1 }]);
-    const rate = n / ((performance.now() - start) / 1000);
-    db.close();
-    return Math.round(rate);
-  });
 
 const http = (driver: Driver, sync: Sync) =>
   withTempFile(async (path) => {
@@ -58,7 +43,6 @@ const median = (xs: number[]) => xs.toSorted((a, b) => a - b)[Math.floor(xs.leng
 const combos = SYNCS.flatMap((sync) => DRIVERS.map((driver) => ({ driver, sync })));
 const raw = combos.map((c) => ({
   ...c,
-  commits: [] as number[],
   post: [] as number[],
   postP99: [] as number[],
   get: [] as number[],
@@ -66,7 +50,6 @@ const raw = combos.map((c) => ({
 }));
 for (let round = 0; round < rounds; round++)
   for (const r of round % 2 ? raw.toReversed() : raw) {
-    r.commits.push(await commits(r.driver, r.sync));
     const h = await http(r.driver, r.sync);
     r.post.push(h.post.rps);
     r.postP99.push(h.post.p99);
@@ -77,11 +60,11 @@ for (let round = 0; round < rounds; round++)
   }
 
 console.log(
-  '| synchronous | Driver | Orders/s in a loop | POST /orders req/s | p99 ms | GET /orders/:id req/s |\n|---|---|---|---|---|---|',
+  '| synchronous | Driver | POST /orders req/s | p99 ms | GET /orders/:id req/s |\n|---|---|---|---|---|',
 );
 for (const r of raw)
   console.log(
-    `| ${r.sync} | ${r.driver} | ${median(r.commits)} | ${median(r.post)} | ${median(r.postP99)} | ${r.get.length ? median(r.get) : ''} |`,
+    `| ${r.sync} | ${r.driver} | ${median(r.post)} | ${median(r.postP99)} | ${r.get.length ? median(r.get) : ''} |`,
   );
 mkdirSync('results', { recursive: true });
 const machine = {
