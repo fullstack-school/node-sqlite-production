@@ -58,6 +58,6 @@ export function runCase(c: Case, ordersEach: number): Promise<Outcome & { orders
 export const timeoutLabel = (c: Case) =>
   c.timeout === undefined
     ? c.driver === 'node:sqlite'
-      ? '0 (default)'
-      : '5000 (default)'
+      ? '0 default'
+      : '5000 default'
     : `${c.timeout}`;

@@ -1,5 +1,5 @@
 // Requests per second through Express for each driver, with synchronous as it opens, on FULL and on NORMAL.
-// One server process, 50 connections, median of 3 rounds in alternating order. About 75 seconds.
+// One server process, 50 connections, median of 5 rounds in alternating order. About 2 minutes.
 
 import { fork } from 'node:child_process';
 import { once } from 'node:events';
@@ -9,7 +9,7 @@ import autocannon from 'autocannon';
 import { DRIVERS, type Driver, SYNCS, type Sync } from '../src/drivers.ts';
 import { withTempFile } from '../src/files.ts';
 
-const rounds = Number(process.env.BENCH_ROUNDS ?? 3);
+const rounds = Number(process.env.BENCH_ROUNDS ?? 5);
 const seconds = Number(process.env.BENCH_SECONDS ?? 3);
 const connections = 50;
 

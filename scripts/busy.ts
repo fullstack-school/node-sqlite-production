@@ -8,7 +8,7 @@ for (const c of CASES) {
   const r = await runCase(c, orders);
   results.push({ ...c, timeoutLabel: timeoutLabel(c), ...r });
   console.log(
-    `${c.driver.padEnd(14)} timeout ${timeoutLabel(c).padEnd(14)} ${c.begin.padEnd(15)} ${String(r.failed).padStart(4)} failed`,
+    `${c.driver.padEnd(14)} timeout ${timeoutLabel(c).padEnd(12)} ${c.begin.padEnd(15)} ${String(r.failed).padStart(4)} failed`,
   );
 }
 mkdirSync('results', { recursive: true });

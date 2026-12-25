@@ -8,12 +8,12 @@ Runs one Express orders API on `node:sqlite` and on `better-sqlite3`, measures b
 ```console
 $ npm run -s busy
 2 processes, 1000 orders each, one file, WAL
-node:sqlite    timeout 0 (default)    BEGIN           … failed
-node:sqlite    timeout 0 (default)    BEGIN IMMEDIATE … failed
-node:sqlite    timeout 5000           BEGIN           … failed
-node:sqlite    timeout 5000           BEGIN IMMEDIATE    0 failed
-better-sqlite3 timeout 5000 (default) BEGIN           … failed
-better-sqlite3 timeout 5000 (default) BEGIN IMMEDIATE    0 failed
+node:sqlite    timeout 0 default    BEGIN           … failed
+node:sqlite    timeout 0 default    BEGIN IMMEDIATE … failed
+node:sqlite    timeout 5000         BEGIN           … failed
+node:sqlite    timeout 5000         BEGIN IMMEDIATE    0 failed
+better-sqlite3 timeout 5000 default BEGIN           … failed
+better-sqlite3 timeout 5000 default BEGIN IMMEDIATE    0 failed
 ```
 
 ## What it shows
@@ -36,7 +36,7 @@ git clone https://github.com/fullstack-school/node-sqlite-production.git && cd n
 npm install
 npm test           # every finding above as a test
 npm run busy       # two processes, six ways
-npm run bench      # both drivers at each synchronous setting, about 75 seconds
+npm run bench      # both drivers at each synchronous setting, about 2 minutes
 ```
 
 `better-sqlite3` ships its binaries inside the npm package, so it needs no compiler and no install script here.
@@ -95,7 +95,7 @@ In TypeScript you also need `src/node-sqlite.d.ts` until `@types/node` knows the
 | `src/drivers.ts` | Opens either driver behind one small interface, leaving its defaults alone unless told |
 | `src/orders.ts`, `src/app.ts` | The schema, the queries and the Express API, the same on both drivers |
 | `src/busy.ts`, `scripts/writer.ts` | Two forked processes placing orders in one file |
-| `scripts/bench.ts` | Requests per second through Express, median of 3 rounds |
+| `scripts/bench.ts` | Requests per second through Express, median of 5 rounds |
 | `agents/` | Six Claude Code builds as written, with the prompts in `agents/PROMPT.md` |
 
 ## What the tests prove
